@@ -1,0 +1,70 @@
+Edutech Solution Data Science Internship - Task 2
+==========================================================
+
+Task: Data Cleaning & Preprocessing using Titanic Dataset
+
+1. Dataset Shape
+Original shape: 34 rows x 12 columns
+Cleaned shape: 33 rows x 16 columns
+
+2. Missing Values Before Cleaning
+passenger_id     0
+survived         0
+pclass           0
+name             0
+sex              0
+age              6
+sibsp            0
+parch            0
+ticket           0
+fare             1
+cabin           26
+embarked         1
+
+3. Duplicate Records
+Duplicate rows found and removed: 1
+
+4. Missing Value Treatment
+age: filled with median value 28.00
+fare: filled with median value 16.35
+embarked: filled with mode value S
+cabin: filled with 'Unknown'
+
+5. Data Type Conversion
+Converted age and fare to numeric.
+Converted survived, pclass, sibsp, and parch to integer-like nullable types.
+Standardized sex to lowercase and embarked to uppercase.
+
+6. Encoding
+sex_encoded: male = 0, female = 1
+embarked_encoded: C = 0, Q = 1, S = 2
+
+7. Outlier Handling
+age IQR bounds: -2.50 to 57.50; outliers capped: 2
+fare IQR bounds: -24.98 to 63.10; outliers capped: 3
+
+8. Scaling
+age_scaled and fare_scaled were created using Min-Max scaling after outlier capping.
+
+9. Missing Values After Cleaning
+passenger_id        0
+survived            0
+pclass              0
+sex                 0
+sex_encoded         0
+age                 0
+age_capped          0
+age_scaled          0
+sibsp               0
+parch               0
+fare                0
+fare_capped         0
+fare_scaled         0
+cabin               0
+embarked            0
+embarked_encoded    0
+
+10. Cleaned Dataset Columns
+passenger_id, survived, pclass, sex, sex_encoded, age, age_capped, age_scaled, sibsp, parch, fare, fare_capped, fare_scaled, cabin, embarked, embarked_encoded
+
+Clean dataset saved to: C:\Users\abhis\OneDrive\Documents\desi mandi\edtech_ds_task2\outputs\titanic_cleaned.csv
